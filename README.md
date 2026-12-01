@@ -3,9 +3,6 @@
 Sitio web sobre **tarjetas gráficas** hecho con Django, HTML, CSS, Bootstrap, JavaScript y Python.
 
 ## Cómo ejecutarlo (PowerShell, Windows)
-
-El repositorio ya incluye la base de datos (`db.sqlite3`) y las imágenes subidas (`media/`), así que **no hace falta crear el superusuario ni cargar datos**: todo viene listo.
-
 ```powershell
 cd gpuzone
 python -m venv .venv
