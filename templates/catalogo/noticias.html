@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block titulo %}Noticias{% endblock %}
+{% block descripcion %}Noticias, guías y artículos sobre tarjetas gráficas.{% endblock %}
+{% block contenido %}
+<h1 class="mb-4">Noticias y artículos</h1>
+<div class="row row-cols-1 row-cols-md-2 g-4">
+  {% for a in articulos %}{% include 'includes/noticia.html' %}
+  {% empty %}<p>No hay artículos todavía.</p>{% endfor %}
+</div>
+{% endblock %}

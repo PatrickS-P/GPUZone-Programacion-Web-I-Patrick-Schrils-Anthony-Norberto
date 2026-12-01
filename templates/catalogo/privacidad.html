@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block titulo %}Políticas de privacidad{% endblock %}
+{% block contenido %}
+<article class="col-lg-8 mx-auto">
+  <h1 class="mb-4">Políticas de privacidad</h1>
+  <h5>Datos que recopilamos</h5>
+  <p>Solo los que escribes en el formulario de contacto: nombre, correo, asunto y mensaje.</p>
+  <h5>Para qué los usamos</h5>
+  <p>Únicamente para responder tu mensaje. No vendemos ni compartimos tus datos con terceros.</p>
+  <h5>Cookies</h5>
+  <p>Usamos las cookies necesarias de Django (sesión y seguridad) para que el inicio de sesión y los formularios funcionen.</p>
+  <h5>Servicios externos</h5>
+  <p>El sitio carga Bootstrap y Bootstrap Icons desde una red de distribución de contenido (CDN).</p>
+  <h5>Tus derechos</h5>
+  <p>Puedes pedirnos que corrijamos o eliminemos tus datos escribiéndonos desde la <a href="{% url 'contacto' %}">página de contacto</a>.</p>
+  <p class="small text-secondary">Proyecto académico. Última actualización: {% now "d/m/Y" %}.</p>
+</article>
+{% endblock %}

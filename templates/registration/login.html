@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<h1 class="text-center mb-4">Iniciar sesión</h1>
+<form method="post" class="card p-4 mx-auto" style="max-width: 420px">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <label class="form-label" for="id_username">Usuario</label>
+  <input type="text" name="username" id="id_username" class="form-control mb-3" required autofocus>
+  <label class="form-label" for="id_password">Contraseña</label>
+  <input type="password" name="password" id="id_password" class="form-control mb-3" required>
+  <button class="btn btn-accent w-100">Entrar</button>
+</form>
+{% endblock %}

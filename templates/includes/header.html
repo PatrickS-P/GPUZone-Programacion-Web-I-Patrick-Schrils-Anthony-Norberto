@@ -1,0 +1,28 @@
+{% load static %}
+<header>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'inicio' %}">
+        <img src="{% static 'img/logo.svg' %}" alt="Logo de GPU Zone" height="36" class="me-2">
+        <span>GPU <b>Zone</b></span>
+        <small class="ms-2 d-none d-xl-inline text-secondary">Potencia cada píxel</small>
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+      <div id="menu" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="{% url 'inicio' %}">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'tarjetas' %}">Tarjetas</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'noticias' %}">Noticias</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'privacidad' %}">Privacidad</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contacto' %}">Contacto</a></li>
+          {% if user.is_authenticated %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Administración</a></li>
+            <li class="nav-item"><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-outline-light btn-sm ms-lg-2">Salir</button></form></li>
+          {% else %}
+            <li class="nav-item"><a class="btn btn-accent btn-sm ms-lg-2" href="{% url 'login' %}">Iniciar sesión</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

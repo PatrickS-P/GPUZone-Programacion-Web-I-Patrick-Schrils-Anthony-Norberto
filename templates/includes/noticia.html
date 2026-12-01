@@ -1,0 +1,11 @@
+{# Tarjeta de noticia. Recibe la variable "a" (un Articulo). #}
+<div class="col">
+  <div class="card h-100 card-noticia">
+    <div class="card-body">
+      <small class="text-secondary">{{ a.fecha|date:"d/m/Y" }}</small>
+      <h5 class="mt-1">{{ a.titulo }}</h5>
+      <p>{{ a.resumen }}</p>
+      <a href="{% url 'noticia_detalle' a.pk %}" class="stretched-link">Leer más →</a>
+    </div>
+  </div>
+</div>

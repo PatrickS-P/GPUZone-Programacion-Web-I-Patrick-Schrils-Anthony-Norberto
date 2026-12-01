@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<!-- Carrusel de Bootstrap -->
+<div id="carrusel" class="carousel slide mb-5" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button data-bs-target="#carrusel" data-bs-slide-to="0" class="active"></button>
+    <button data-bs-target="#carrusel" data-bs-slide-to="1"></button>
+    <button data-bs-target="#carrusel" data-bs-slide-to="2"></button>
+  </div>
+  <div class="carousel-inner rounded-4">
+    <div class="carousel-item active">
+      <img src="{% static 'img/pidop.jpg' %}" class="d-block w-100" alt="Tarjeta gráfica de alto rendimiento">
+      <div class="carousel-caption"><h2>Potencia cada píxel</h2><p>Todo sobre tarjetas gráficas NVIDIA, AMD e Intel.</p></div>
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'img/taljet.jpg' %}" class="d-block w-100" alt="Tarjeta gráfica con ventiladores">
+      <div class="carousel-caption"><h2>Catálogo de tarjetas</h2><p>Compara memoria, consumo y precio.</p></div>
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'img/famp.jpg' %}" class="d-block w-100" alt="Tarjeta gráfica gaming">
+      <div class="carousel-caption"><h2>Noticias y guías</h2><p>Aprende a elegir la GPU ideal para ti.</p></div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" data-bs-target="#carrusel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+  <button class="carousel-control-next" data-bs-target="#carrusel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+</div>
+
+<h1 class="mb-2">Bienvenido a GPU Zone</h1>
+<p class="lead text-secondary mb-5">Tu espacio para conocer, comparar y elegir tarjetas gráficas.</p>
+
+<h2 class="mb-3">Tarjetas destacadas</h2>
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mb-5">
+  {% for t in destacadas %}{% include 'includes/tarjeta.html' %}
+  {% empty %}<p>Aún no hay tarjetas. Agrégalas desde el panel de administración.</p>{% endfor %}
+</div>
+
+<h2 class="mb-3">¿Por qué importa una GPU?</h2>
+<ul class="mb-5">
+  <li>Dibuja los gráficos de los videojuegos en tiempo real.</li>
+  <li>Acelera la edición de video y el modelado 3D.</li>
+  <li>Entrena y ejecuta modelos de inteligencia artificial.</li>
+  <li>Permite jugar a mayor resolución y más cuadros por segundo.</li>
+</ul>
+
+<h2 class="mb-3">Últimas noticias</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  {% for a in articulos %}{% include 'includes/noticia.html' %}
+  {% empty %}<p>Aún no hay artículos.</p>{% endfor %}
+</div>
+{% endblock %}

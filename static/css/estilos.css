@@ -1,0 +1,44 @@
+/* Colores principales del sitio */
+:root { --acento: #19e3b1; --acento2: #7c5cff; }
+body { background: #0b0d12; }
+
+/* Barra de navegación */
+.navbar { border-bottom: 1px solid #222a36; }
+.navbar .nav-link { transition: color .2s; }
+.navbar .nav-link:hover { color: var(--acento); }          /* hover: cambia de color */
+
+/* Botón principal: cambia de fondo y de color al pasar el mouse */
+.btn-accent { background: var(--acento); color: #04110d; border: 0; font-weight: 600; }
+.btn-accent:hover { background: var(--acento2); color: #fff; }
+
+/* Tarjetas de producto: se levantan y brillan al pasar el mouse */
+.tarjeta { transition: transform .2s, border-color .2s, box-shadow .2s; }
+.tarjeta:hover { transform: translateY(-6px); border-color: var(--acento); box-shadow: 0 8px 24px rgba(25, 227, 177, .25); }
+.precio { color: var(--acento); font-size: 1.3rem; font-weight: 700; margin: 0; }
+
+/* Etiquetas de marca */
+.badge-nvidia { background: #76b900; }
+.badge-amd { background: #ed1c24; }
+.badge-intel { background: #0071c5; }
+
+/* Noticias */
+.card-noticia { transition: border-color .2s; }
+.card-noticia:hover { border-color: var(--acento); }
+.card-noticia:hover h5 { color: var(--acento); }
+
+/* Carrusel: imágenes con altura fija pero responsivas */
+.carousel-item img { height: 380px; object-fit: cover; }
+.carousel-caption { background: rgba(0, 0, 0, .75); border-radius: 12px; }
+
+/* Íconos de redes sociales */
+.redes a { color: #9aa4b2; font-size: 1.6rem; margin: 0 .6rem; display: inline-block; transition: color .2s, transform .2s; }
+.redes a:hover { color: var(--acento); transform: scale(1.2); }
+
+/* Errores de formularios */
+.errorlist { color: #ff6b6b; list-style: none; padding: 0; margin: .25rem 0 0; font-size: .9rem; }
+
+/* Texto del carrusel en blanco */
+.carousel-caption h2,
+.carousel-caption p {
+    color: #ffffff;
+}

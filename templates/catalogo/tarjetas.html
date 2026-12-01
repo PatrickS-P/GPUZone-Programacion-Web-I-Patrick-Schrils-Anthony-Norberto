@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block titulo %}Tarjetas gráficas{% endblock %}
+{% block descripcion %}Catálogo de tarjetas gráficas NVIDIA, AMD e Intel con memoria, consumo y precio.{% endblock %}
+{% block contenido %}
+<h1 class="mb-3">Catálogo de tarjetas gráficas</h1>
+<div class="mb-4 d-flex flex-wrap gap-2">
+  <a href="{% url 'tarjetas' %}" class="btn btn-sm {% if not marca %}btn-accent{% else %}btn-outline-light{% endif %}">Todas</a>
+  {% for m in marcas %}
+    <a href="?marca={{ m }}" class="btn btn-sm {% if marca == m %}btn-accent{% else %}btn-outline-light{% endif %}">{{ m }}</a>
+  {% endfor %}
+</div>
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+  {% for t in tarjetas %}{% include 'includes/tarjeta.html' %}
+  {% empty %}<p>No hay tarjetas para mostrar.</p>{% endfor %}
+</div>
+<p class="small text-secondary mt-4">Los precios son de referencia (lanzamiento) y pueden variar.</p>
+{% endblock %}

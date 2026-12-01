@@ -1,0 +1,16 @@
+{# Tarjeta de producto. Recibe la variable "t" (una Tarjeta). #}
+<div class="col">
+  <div class="card h-100 tarjeta">
+    <img src="{{ t.imagen_o_defecto }}" class="card-img-top p-3 img-fluid" alt="{{ t.nombre }}">
+    <div class="card-body">
+      <span class="badge badge-{{ t.marca|lower }}">{{ t.marca }}</span>
+      <h5 class="card-title mt-2">{{ t.nombre }}</h5>
+      <p class="card-text small text-secondary">{{ t.descripcion }}</p>
+      <p class="precio">US$ {{ t.precio|floatformat:0 }}</p>
+    </div>
+    <div class="card-footer d-flex gap-2">
+      <button class="btn btn-sm btn-accent btn-detalles" data-nombre="{{ t.nombre }}" data-memoria="{{ t.memoria_gb }} GB {{ t.tipo_memoria }}" data-nucleos="{{ t.nucleos }}" data-consumo="{{ t.consumo_w }} W" data-precio="US$ {{ t.precio|floatformat:0 }}">Ver detalles</button>
+      <button class="btn btn-sm btn-outline-light btn-interes" data-nombre="{{ t.nombre }}">Me interesa</button>
+    </div>
+  </div>
+</div>
