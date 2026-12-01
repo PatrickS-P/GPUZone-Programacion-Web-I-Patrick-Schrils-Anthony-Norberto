@@ -3,31 +3,34 @@
 Sitio web sobre **tarjetas gráficas** hecho con Django, HTML, CSS, Bootstrap, JavaScript y Python.
 
 ## Cómo ejecutarlo (PowerShell, Windows)
+
+El repositorio ya incluye la base de datos (`db.sqlite3`) y las imágenes subidas (`media/`), así que **no hace falta crear el superusuario ni cargar datos**: todo viene listo.
+
 ```powershell
 cd gpuzone
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python manage.py migrate
-python manage.py cargar_datos        # carga tarjetas y artículos de ejemplo
-python manage.py createsuperuser     # usuario administrador del equipo
 python manage.py runserver
 ```
+
 - Sitio: http://127.0.0.1:8000/
 - Login: http://127.0.0.1:8000/login/ (te lleva al admin)
 - Admin: http://127.0.0.1:8000/admin/
 
-## Qué debe cambiar el equipo
-| Qué | Dónde |
-|---|---|
-| Enlaces de redes sociales (ahora apuntan a la página principal de cada red) | `templates/includes/redes.html` |
-| Correo que recibe los mensajes + correo real (Gmail) | `config/settings.py` (`CORREO_DESTINO` al final y el bloque `MAILERS` más arriba) |
-| Imágenes de cada tarjeta | Admin → Tarjetas gráficas → campo Imagen |
-| Precios y datos de ejemplo (son de lanzamiento, verifícalos) | Admin o `catalogo/management/commands/cargar_datos.py` |
+## Usuario administrador
 
-> Mientras no configuren el correo real, los mensajes del formulario de contacto se imprimen en la terminal donde corre `runserver`.
+- Usuario: `<escribir usuario>`
+- Contraseña: `<escribir contraseña>`
+
+## Notas
+
+- El formulario de contacto envía los correos según el bloque `MAILERS` de `config/settings.py`. Si usa `console`, el mensaje solo se imprime en la terminal donde corre `runserver`.
+- Las noticias de ejemplo incluyen la fuente y el enlace a la noticia original (campos `fuente` y `url_fuente` del modelo `Articulo`). Se pueden agregar y editar desde el admin.
+- Si algún día se borra la base de datos, se puede recrear con `python manage.py migrate`, `python manage.py cargar_datos` y `python manage.py createsuperuser`.
 
 ## Dónde está cada requisito
+
 | Requisito | Archivo |
 |---|---|
 | Home, políticas, contacto, noticias, listado desde la BD | `templates/catalogo/*.html`, `catalogo/views.py` |
@@ -37,17 +40,6 @@ python manage.py runserver
 | Carrusel, listas, imágenes responsivas | `templates/catalogo/inicio.html` |
 | Estilos y efectos hover (.css separado) | `static/css/estilos.css` |
 | Alertas y modal con JavaScript (.js separado) | `static/js/main.js` |
-| Contacto que envía correos + redes | `catalogo/views.py`, `catalogo/forms.py` |
+| Contacto que envía correos + redes sociales | `catalogo/views.py`, `catalogo/forms.py`, `templates/includes/redes.html` |
 | Login con templates de Django | `templates/registration/login.html`, `config/urls.py` |
-| Admin editable, `list_display`, español | `catalogo/admin.py`, `LANGUAGE_CODE` en settings |
-
-## Subir a GitHub
-```powershell
-git init
-git add .
-git commit -m "Trabajo final GPU Zone"
-git branch -M main
-git remote add origin https://github.com/USUARIO/REPO.git
-git push -u origin main
-```
-`db.sqlite3` está en `.gitignore`; quien clone el repo debe repetir `migrate`, `cargar_datos` y `createsuperuser`.
+| Admin editable, `list_display`, español | `catalogo/admin.py`, `LANGUAGE_CODE` en `config/settings.py` |
