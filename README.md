@@ -9,7 +9,7 @@ El repositorio ya incluye la base de datos (`db.sqlite3`) y las imágenes subida
 ```powershell
 cd gpuzone
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\scripts\activate
 pip install -r requirements.txt
 python manage.py runserver
 ```
@@ -20,8 +20,8 @@ python manage.py runserver
 
 ## Usuario administrador
 
-- Usuario: `<escribir usuario>`
-- Contraseña: `<escribir contraseña>`
+- Usuario: `admin1`
+- Contraseña: `del1al10`
 
 ## Notas
 
